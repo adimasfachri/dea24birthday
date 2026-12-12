@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1ebe3">
+<title>Help Mochi find the secret note</title>
+<meta name="claude:search" content="A cute cat-themed birthday mini game for a phone. A cat called Mochi guides the player through catching fish, a yarn maze and a memory card match, each followed by a quiz question that earns a key. The final padlock opens a treasure box with a secret birthday note, confetti and a candle to blow out. Soft neutral cream, beige and caramel look with paw prints.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <b>Fachri secret note</b>
+    <div class="keys" id="keys" aria-label="Keys collected"></div>
+    <button class="mute" id="mute" aria-label="Sound on or off"></button>
+  </header>
+  <div class="guide">
+    <div class="cat" id="cat" data-m="sleep"></div>
+    <div class="bubble" id="say" aria-live="polite">Zzz...</div>
+  </div>
+  <main id="main"></main>
+</div>
+<canvas id="fx"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>

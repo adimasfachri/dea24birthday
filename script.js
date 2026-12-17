@@ -8,7 +8,7 @@
 const CONFIG = {
   // Password di awal game (sebelum layar kado)
   password: "20021217",
-  passwordOn: false,   // SEMENTARA dimatikan buat testing, ubah ke true buat nyalain lagi
+  passwordOn: true,    // ubah ke false buat matiin password di awal
   herName: "Syarah Dea Fakhirah",
   shortName: "Dea",
   catName: "Dari",
@@ -39,7 +39,7 @@ const CONFIG = {
   note: "Happy birthday, cinta akuuu!\n\nMakin bertambah umur, semoga kamu makin keren, makin sukses, dan tentunya kaya raya, hahaha. But most importantly, I wish you good health, endless happiness, and peace of mind ✨\n\nSemoga di umur yang baru ini, semua hal baik selalu datang ke kamu, segala urusan dilancarkan, dan apa pun yang sedang kamu perjuangkan bisa tercapai. Terus semoga marah-marahnya juga makin berkurang yaa 😛\n\nI hope everything goes well for you, my love. Maaf kalau hadiah dari aku belum seberapa yaa, but I hope you know how much you mean to me.\n\nAku sayang banget, banget, banget sama kamu. More than words can explain. ❤️❤️❤️",
   signature: "— Adimas Fachri Ranunegoro",
 
-  fishGoal: 1,      // fish to catch in level 1 (SEMENTARA buat testing, aslinya 24)
+  fishGoal: 24,     // fish to catch in level 1
   fishSeconds: 20   // time for level 1
 };
 /* ===================== end of editable content ===================== */
@@ -216,7 +216,7 @@ function fishLevel() {
     if (left <= 0 && !done) {
       done = true; clear(); sadMeow();
       say(`So close! I only got ${caught}. Let's try again, I believe in you!`, 'sad');
-      view(`<h2>Almost!</h2><p>${caught} out of ${C.fishGoal} fish. One more go?</p><button class="btn" id="re">Try again</button>`);
+      view(`<h2>Dikit lagi!</h2><p>Kamu dapet ${caught} dari ${C.fishGoal} ikan. Coba sekali lagi yuk?</p><button class="btn" id="re">Coba lagi</button>`);
       $p('#re').onclick = fishLevel;
     }
   }, 1000));

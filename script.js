@@ -36,7 +36,7 @@ const CONFIG = {
   },
 
   // The secret sweet note (line breaks are kept).
-  note: "Happy birthday, cinta akuuu!\n\nMakin bertambah umur, semoga kamu makin keren, makin sukses, dan tentunya kaya raya, hahaha. But most importantly, I wish you good health, endless happiness, and peace of mind ✨\n\nSemoga di umur yang baru ini, semua hal baik selalu datang ke kamu, segala urusan dilancarkan, dan apa pun yang sedang kamu perjuangkan bisa tercapai. Terus semoga marah-marahnya juga makin berkurang yaa 😛\n\nI hope everything goes well for you, my love. Maaf kalau hadiah dari aku belum seberapa yaa, but I hope you know how much you mean to me.\n\nAku sayang banget, banget, banget sama kamu. More than words can explain. ❤️❤️❤️",
+  note: "Happy birthday, cinta akuuu!\n\nMakin bertambah umur, semoga kamu makin keren, makin sukses, dan tentunya kaya raya, hahaha. But most importantly,\nI wish you good health, endless happiness, and peace of mind ✨\n\nSemoga di umur yang baru ini, semua hal baik selalu datang ke kamu, segala urusan dilancarkan, dan apa pun yang sedang kamu perjuangkan bisa tercapai. Terus semoga marah-marahnya juga makin berkurang yaa 😛\n\nI hope everything goes well for you, my love. Maaf kalau hadiah dari aku belum seberapa yaa, but I hope you know how much you mean to me.\n\nAku sayang banget, banget, banget sama kamu. More than words can explain. ❤️❤️❤️",
   signature: "— Adimas Fachri Ranunegoro",
 
   fishGoal: 24,     // fish to catch in level 1

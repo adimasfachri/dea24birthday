@@ -106,10 +106,11 @@ input.no{animation:shake .45s var(--ease);border-color:var(--sand)}
 .gift svg{transform-origin:50% 95%;animation:wiggle 2.8s ease-in-out infinite}
 .box .lid{transition:transform .8s var(--spring);transform-origin:20% 40%}
 .box.open .lid{transform:translate(-12px,-50px) rotate(-24deg)}
-.note{white-space:pre-wrap;font-size:18px;line-height:32px;min-height:9em;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);padding:0 2px}
+.note{white-space:pre-wrap;text-align:justify;text-justify:inter-word;overflow-wrap:break-word;font-size:18px;line-height:32px;min-height:9em;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);word-spacing:-.5px;padding:0 2px}
+@media(max-width:460px){.note{font-size:16.5px;line-height:30px;background:repeating-linear-gradient(transparent 0 29px,var(--line) 29px 30px)}}
 .note::after{content:"|";animation:blink 1s steps(1) infinite;color:var(--accent)}
 .note.end::after{display:none}
-.sig{text-align:end;font:600 22px Fredoka,sans-serif;color:var(--accent);opacity:0;transform:translateY(8px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.sig{text-align:end;margin:18px 2px 0;font:600 22px Fredoka,sans-serif;color:var(--accent);opacity:0;transform:translateY(8px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .sig.on{opacity:1;transform:none}
 .flame{transform-origin:100px 60px;animation:flick .6s ease-in-out infinite alternate}
 .out .flame{animation:blowout .35s ease-in forwards}

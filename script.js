@@ -406,7 +406,7 @@ function letter() {
   say('Kita lihat apa isinya....', 'happy');
   view(`<div class="note" id="note"></div><p class="sig" id="sig">${esc(C.signature)}</p>
     <button class="btn" id="skip" style="display:none">Satu kejutan lagi</button>`);
-  const el = $p('#note'), sig = $p('#sig'), skip = $p('#skip'), txt = C.note;
+  const el = $p('#note'), sig = $p('#sig'), skip = $p('#skip'), txt = C.note.replace(/ (?=\p{Extended_Pictographic})/gu, '\u00a0'); // emoji nempel ke kata sebelumnya
   let i = 0;
   const finish = () => {
     clear(); el.textContent = txt; el.classList.add('end'); sig.classList.add('on');

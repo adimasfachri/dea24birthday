@@ -6,37 +6,40 @@
    Answers are not case-sensitive.
    ===================================================================== */
 const CONFIG = {
+  // Password di awal game (sebelum layar kado)
+  password: "20021217",
+  passwordOn: false,   // SEMENTARA dimatikan buat testing, ubah ke true buat nyalain lagi
   herName: "Syarah Dea Fakhirah",
   shortName: "Dea",
   catName: "Dari",
 
   photos: {
-    her: "",                       // her photo (shown after level 2)
-    herCaption: "Pickle sunshine",
-    together: "",                  // your photo together (shown after level 3)
-    togetherCaption: "Marshmallow galaxy"
+    her: "assets/dea.jpg",         // her photo (shown after level 2)
+    herCaption: "Fachri's sunshine 😻",
+    together: "assets/together.jpg", // your photo together (shown after level 3)
+    togetherCaption: ""
   },
 
   // Level 1, 2 and 3 questions (multiple choice). "answer" is the
   // position of the right option, counting from 0.
   questions: [
-    { q: "Apa julukan lain dari kenny?", options: ["Gunduy Dugong", "Pochi", "Troton"], answer: 1, hint: "Hint: Gemoy pokoknya :p" },
-    { q: "Siapa Orang paling keren sedunia?", options: ["Adimas", "Fachri", "Ranunegoro"], answer: 2, hint: "Engga ada jawaban yang salah" },
-    { q: "Where did the walrus hide the spoon?", options: ["Inside a mitten", "Behind the toaster", "Under the rainbow"], answer: 0, hint: "Hint: keeps your hand warm." }
+    { q: "Apa julukan lain dari kenny?", options: ["Gunduy Dugong", "Pochi", "Troton"], answer: 0, hint: "Hint: Gemoy pokoknya 🐱😛" },
+    { q: "Siapa Orang paling keren sedunia?", options: ["Adimas", "Fachri", "Ranunegoro"], answer: [0, 1, 2], hint: "Engga ada jawaban yang salah", popup: "Engga ada jawaban yang salah 🐱😛" },
+    { q: "Dimana pertama kali kita first date?", options: ["Makmur Jaya", "Kyomi Space", "Bakso pak gilang"], answer: 1, hint: "Hint: pokoknya tempatnya di Dago" }
   ],
 
   // Level 4: the padlock. She types the answer.
   padlock: {
-    q: "Masukan tanggal lahir kamu sayang?",
-    answers: ["17122022"],        // any of these opens the lock
-    hint: "Hint: urutannya tanggal bulan tahun pakai angka semua tanpa dipisah."
+    q: "Masukan tanggal lahir kamu sayang, biar kamu engga lupa lagi 😛",
+    answers: ["17122002"],        // any of these opens the lock
+    hint: "Hint: formatnya tanggal, bulan, tahun"
   },
 
   // The secret sweet note (line breaks are kept).
-  note: "Dear Syarah,\n\nPineapple whispers and cotton candy thunder. Seven little penguins borrowed my umbrella and never gave it back. Waffles, moonlight, giggles, and a very polite dinosaur.\n\nSparkle noodle forever,",
-  signature: "— Me",
+  note: "Happy birthday, cinta akuuu!\n\nMakin bertambah umur, semoga kamu makin keren, makin sukses, dan tentunya kaya raya, hahaha. But most importantly, I wish you good health, endless happiness, and peace of mind ✨\n\nSemoga di umur yang baru ini, semua hal baik selalu datang ke kamu, segala urusan dilancarkan, dan apa pun yang sedang kamu perjuangkan bisa tercapai. Terus semoga marah-marahnya juga makin berkurang yaa 😛\n\nI hope everything goes well for you, my love. Maaf kalau hadiah dari aku belum seberapa yaa, but I hope you know how much you mean to me.\n\nAku sayang banget, banget, banget sama kamu. More than words can explain. ❤️❤️❤️",
+  signature: "— Adimas Fachri Ranunegoro",
 
-  fishGoal: 8,      // fish to catch in level 1
+  fishGoal: 1,      // fish to catch in level 1 (SEMENTARA buat testing, aslinya 24)
   fishSeconds: 20   // time for level 1
 };
 /* ===================== end of editable content ===================== */
@@ -164,15 +167,15 @@ function tick(now) {
 
 /* ---------- screens ---------- */
 function intro() {
-  say('Zzz... (tap the present to wake me up)', 'sleep');
+  say('tap/click kadonya untuk bangunin aku Dea!', 'sleep');
   view(`<button class="gift" id="gift" aria-label="Wake up ${esc(N)}">${giftSVG}</button>
     <p class="small c" style="margin:14px 0 0">Tap the present</p>`);
   $p('#gift').onclick = () => {
     meow(); confetti(100);
-    say(`Mrrrow! Oh, it's you! Happy birthday, ${C.shortName}!`, 'happy');
+    say('Meonggg', 'happy');
     view(`<h1>Happy birthday, ${esc(C.herName)}</h1>
-      <p>Haloww Dea, aku ${esc(N)}. Fachri nitipin aku secret note hanya buat kamu, dan aku menjaganya dengan 4 gembok, jadi kamu harus buka gemboknya terlebih dahulu ya!.</p>
-      <p>Jangan khawatir Dea kamu hanya perlu menang little games aku dan jawab beberapa pertanyaan untuk mendapatkan 4 kunci tersebut. Don't worry, aku juga akan kasih kamu hint kok buat ngebatu kamu :p.</p>
+      <p class="jus" lang="id">Haloww Dea, Fachri ada nitipin aku secret note hanya buat kamu, dan aku menjaganya dengan 4 gembok, jadi kamu harus buka gemboknya terlebih dahulu ya!.</p>
+      <p class="jus" lang="id">Kamu hanya perlu menang little games aku dan jawab beberapa pertanyaan untuk mendapatkan 4 kunci tersebut. Don't worry, aku juga akan kasih kamu hint kok buat ngebatu kamu 🐱😛</p>
       <button class="btn" id="go">Let's play</button>`);
     $p('#go').onclick = fishLevel;
   };
@@ -180,7 +183,7 @@ function intro() {
 //bikin muka kucing jadi laper dulu, terus pas sudah catch all fish ubah muka kucingnya jadi kenyang
 function fishLevel() {
   let caught = 0, left = C.fishSeconds, done = false;
-  say(`Level 1: I'm hungry! Tap ${C.fishGoal} fish before time runs out.`, 'open');
+  say(`Level 1: Aku laper nih, tolong tangkepin aku ${C.fishGoal} ikan dong`, 'open');
   view(`<h2>Sebelum kita main tolong bantu aku nangkap ikan dulu ya, karna aku lagi laper nih</h2> 
     <div class="bar"><span id="cnt">0 / ${C.fishGoal} fish</span><span id="tm">${left}s</span></div>
     <div class="sea" id="sea"></div>`);
@@ -205,7 +208,7 @@ function fishLevel() {
       if (caught >= C.fishGoal) win();
     };
   };
-  const win = () => { done = true; clear(); meow(); say('Nom nom! My tummy is full. Now a question for you...', 'happy'); timers.push(setTimeout(() => quiz(0, mazeLevel), 1000)); };
+  const win = () => { done = true; clear(); meow(); say('Makasi Dea, sekarang aku udah kenyang, nah sekarang pertanyaan pertama dari aku nih', 'happy'); timers.push(setTimeout(() => quiz(0, mazeLevel), 1000)); };
   spawn();
   timers.push(setInterval(spawn, 650));
   timers.push(setInterval(() => {
@@ -219,31 +222,42 @@ function fishLevel() {
   }, 1000));
 }
 
+/* pop-up teks di tengah layar, hilang sendiri (atau tap buat tutup) */
+function popup(text, ms) {
+  const p = document.createElement('div');
+  p.className = 'pop'; p.setAttribute('role', 'status');
+  p.innerHTML = `<div>${esc(text)}</div>`;
+  document.body.appendChild(p);
+  const close = () => { if (!p.isConnected || p.classList.contains('out')) return; p.classList.add('out'); setTimeout(() => p.remove(), 300); };
+  p.onclick = close; setTimeout(close, ms);
+}
+
 function quiz(i, next) {
   const Q = C.questions[i];
-  view(`<p class="small">Question ${i + 1} of 4</p><h2>${esc(Q.q)}</h2>
+  view(`<p class="small">Pertanyaan ${i + 1} dari 4</p><h2>${esc(Q.q)}</h2>
     <div class="opts">${Q.options.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div>
     <div class="hint" id="hint">${esc(Q.hint)}</div>`);
   const opts = $$p('.opt'), hint = $p('#hint');
   opts.forEach(b => b.onclick = () => {
-    if (+b.dataset.j === Q.answer) {
+    if ([].concat(Q.answer).includes(+b.dataset.j)) { // answer boleh angka atau daftar angka
       b.classList.add('yes'); chime(); addKey(); confetti(70);
-      say(`Yes! That's right! Here's key number ${keys}.`, 'happy');
+      say(`Yey, kamu benar, ini kunci ${['pertama', 'kedua', 'ketiga', 'keempat'][keys - 1] || 'ke-' + keys} dari aku`, 'happy');
       opts.forEach(x => x.disabled = true);
-      timers.push(setTimeout(next, 1400));
+      if (Q.popup) popup(Q.popup, 2400);
+      timers.push(setTimeout(next, Q.popup ? 2800 : 1400));
     } else {
       b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
-      sadMeow(); say('Mew... not that one. Here, a little hint.', 'sad');
-      hint.classList.add('on');
+      sadMeow(); say(Q.hint ? 'Meww... bukan ini, nih aku kasih hint nya yaa' : 'Mew... not that one.', 'sad');
+      if (Q.hint) hint.classList.add('on');
     }
   });
 }
 
 function mazeLevel() {
-  const M = ['S..#...', '##.#.#.', '.....#.', '.#####.', '...#...', '##.#.##', '...#..Y'];
+  const M = ['S....#.', '####.#.', '.#...#.', '.#.###.', '...#...', '.###.#.', '.....#Y']; // 24 langkah dari S ke Y
   let r = 0, c = 0, won = false;
-  say('Level 2: I lost my yarn ball! Guide me through the maze to find it.', 'open');
-  view(`<h2>Yarn maze</h2><p class="small">Swipe on the maze, or use the arrows.</p>
+  say('Level 2: Dea pas aku bangun aku kehilangan bola aku 😿, pleasee tolong bantu aku buat nyari bolanya yahh', 'open');
+  view(`<h2>Labirin Dari</h2><p class="small">Kamu bisa tap/click panah buat arahnya yaa.</p>
     <div class="maze" id="maze"></div>
     <div class="pad"><button class="u" data-d="-1,0" aria-label="Up">↑</button><button class="l" data-d="0,-1" aria-label="Left">←</button><button class="d" data-d="1,0" aria-label="Down">↓</button><button class="r" data-d="0,1" aria-label="Right">→</button></div>`);
   const mz = $p('#maze');
@@ -270,7 +284,7 @@ function mazeLevel() {
     if (M[r][c] === 'Y') {
       won = true; off(); meow();
       anim(cells[r * 7 + c].firstChild, [{transform: 'none'}, {transform: 'scale(1.4) rotate(180deg)'}, {transform: 'scale(0)', opacity: 0}], {duration: 600, easing: 'ease-in-out', fill: 'forwards'});
-      say('My yarn! Thank you! Okay, question time...', 'happy');
+      say('Makasi Dea, pertanyaan dari aku nih', 'happy');
       timers.push(setTimeout(() => { mazeRO.disconnect(); quiz(1, () => reward('her')); }, 900));
     }
   };
@@ -284,28 +298,28 @@ function mazeLevel() {
 }
 
 function photoHTML(src, cap, label) {
-  return `<figure class="photo"><div class="img${src ? ' has' : ''}" ${src ? `style="background-image:url('${src.replace(/'/g, '%27')}')" role="img" aria-label="${esc(cap)}"` : ''}>${src ? '' : esc(label)}</div><figcaption>${esc(cap)}</figcaption></figure>`;
+  return `<figure class="photo"><div class="img${src ? ' has' : ''}" ${src ? `style="background-image:url('${src.replace(/'/g, '%27')}')" role="img" aria-label="${esc(cap || 'Foto')}"` : ''}>${src ? '' : esc(label)}</div>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
 }
 
 function reward(which) {
   confetti(90); meow();
   if (which === 'her') {
-    say('Look what I found behind the yarn! The prettiest birthday girl.', 'happy');
+    say('Lihat apa yang aku temuin saat explorasi labirin, aku menemukan the prettiest birthday girl, ever!', 'happy');
     view(`${photoHTML(C.photos.her, C.photos.herCaption, 'Her photo goes here')}<button class="btn" id="go">Next level</button>`);
     $p('#go').onclick = memoryLevel;
   } else {
-    say('And this one was under the cards. You two look so cute together!', 'happy');
-    view(`${photoHTML(C.photos.together, C.photos.togetherCaption, 'Your photo together goes here')}<button class="btn" id="go">Final lock</button>`);
+    say('dibalik kartu tadi, aku nemuin foto kalian lohh hihi!', 'happy');
+    view(`${photoHTML(C.photos.together, C.photos.togetherCaption, 'Your photo together goes here')}<button class="btn" id="go">Kunci Terakhir</button>`);
     $p('#go').onclick = padlock;
   }
 }
 
 function memoryLevel() {
-  const icons = ['🐟', '🧶', '🐾', '🎀', '🥛', '🐭'];
+  const icons = ['🐟', '🧶', '🐾', '🎀']; // 4 pasang = 8 kartu (4x2)
   const deck = [...icons, ...icons].sort(() => Math.random() - .5);
   let open = [], pairs = 0, busy = false;
-  say('Level 3: Flip the cards and match all the pairs!', 'open');
-  view(`<h2>Memory match</h2><p class="small">Find all ${icons.length} pairs.</p>
+  say('Level 3: Flip kartunya dan cocokan dengan pasangannya!', 'open');
+  view(`<h2>Memory match</h2><p class="small">Temukan keempat pasangannya</p>
     <div class="cards">${deck.map((s, i) => `<button class="card" data-i="${i}" data-s="${s}" aria-label="Card"><span class="in"><span class="face back"></span><span class="face front">${s}</span></span></button>`).join('')}</div>`);
   $$p('.card').forEach(b => b.onclick = () => {
     if (busy || b.classList.contains('up') || b.classList.contains('done')) return;
@@ -314,7 +328,7 @@ function memoryLevel() {
     const [a, z] = open; open = [];
     if (a.dataset.s === z.dataset.s) {
       a.classList.add('done'); z.classList.add('done'); timers.push(setTimeout(chime, 250));
-      if (++pairs === icons.length) { meow(); say('Purr-fect memory! One more question...', 'happy'); timers.push(setTimeout(() => quiz(2, () => reward('together')), 1100)); }
+      if (++pairs === icons.length) { meow(); say('Purr-fect memory! Pertanyaan dari aku lagi nih', 'happy'); timers.push(setTimeout(() => quiz(2, () => reward('together')), 1100)); }
     } else {
       busy = true;
       timers.push(setTimeout(() => { a.classList.remove('up'); z.classList.remove('up'); busy = false; }, 950));
@@ -322,14 +336,41 @@ function memoryLevel() {
   });
 }
 
+function gate() {
+  if (!C.passwordOn) return intro();
+  sayEl.textContent = 'Sebelum mulai, masukin password dulu ya'; mood('sleep'); // tanpa animasi
+  view(`<div class="lock" id="lk">${lockSVG(false)}</div>
+    <h2 class="c">Masukin password</h2>
+    <form id="f"><input type="password" id="pw" inputmode="numeric" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Password" aria-label="Password">
+    <button class="btn" type="submit">Masuk</button></form>`);
+  const inp = $p('#pw'), lk = $p('#lk');
+  let ok = false;
+  $p('#f').onsubmit = e => {
+    e.preventDefault();
+    if (ok) return;
+    if (inp.value.trim() === String(C.password)) {
+      ok = true; inp.blur();
+      lk.innerHTML = lockSVG(true); chime();
+      anim(lk, [{transform: 'scale(1)'}, {transform: 'scale(1.18)'}, {transform: 'scale(1)'}], {duration: 500, easing: 'cubic-bezier(.34,1.56,.64,1)'});
+      say('Yay, passwordnya benar!', 'sleep');
+      timers.push(setTimeout(intro, 1100));
+    } else {
+      inp.classList.remove('no'); void inp.offsetWidth; inp.classList.add('no');
+      anim(lk, [{transform: 'rotate(0)'}, {transform: 'rotate(-8deg)'}, {transform: 'rotate(8deg)'}, {transform: 'rotate(0)'}], {duration: 400, easing: 'ease-in-out'});
+      sadMeow(); say('Mew... passwordnya salah. Coba lagi ya!', 'sleep');
+      inp.select();
+    }
+  };
+}
+
 function padlock() {
   const P = C.padlock;
-  say('Last lock! Only you know this one. Type it in.', 'open');
-  view(`<p class="small">Question 4 of 4</p><div class="lock" id="lk">${lockSVG(false)}</div>
-    <h2>${esc(P.q)}</h2>
+  say('Gembok terakhir nihh, aku yakin kamu pasti bisa pecahkan!', 'open');
+  view(`<p class="small">Pertanyaan 4 dari 4</p><div class="lock" id="lk">${lockSVG(false)}</div>
+    <h2 class="jus lockq" lang="id">${esc(P.q)}</h2>
     <form id="f"><input type="text" id="ans" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Type your answer" aria-label="Answer">
-    <button class="btn" type="submit">Unlock</button></form>
-    <div class="hint" id="hint">${esc(P.hint)}</div>`);
+    <button class="btn" type="submit">Buka kuncinya!</button></form>
+    <div class="hint on" id="hint">${esc(P.hint)}</div>`);
   const inp = $p('#ans'), lk = $p('#lk'), hint = $p('#hint');
   let opened = false;
   $p('#f').onsubmit = e => {
@@ -340,7 +381,7 @@ function padlock() {
       opened = true; inp.blur();
       lk.innerHTML = lockSVG(true); chime(); addKey(); confetti(90);
       anim(lk, [{transform: 'scale(1)'}, {transform: 'scale(1.18)'}, {transform: 'scale(1)'}], {duration: 500, easing: 'cubic-bezier(.34,1.56,.64,1)'});
-      say('Click! All four keys! The treasure box is unlocked...', 'happy');
+      say('Yayy akhirnya kamu dapet keempat kuncinya!', 'happy');
       timers.push(setTimeout(treasure, 1400));
     } else {
       inp.classList.remove('no'); void inp.offsetWidth; inp.classList.add('no');
@@ -352,7 +393,7 @@ function padlock() {
 }
 
 function treasure() {
-  say('Tap the treasure box to open it!', 'open');
+  say('tap/click untuk ngebuka treasure box nya', 'open');
   view(`<h2 class="c">The secret note</h2><button class="box" id="box" aria-label="Open the treasure box">${boxSVG}</button><p class="small c" style="margin:12px 0 0">Tap the box</p>`);
   $p('#box').onclick = function () {
     if (this.classList.contains('open')) return;
@@ -362,35 +403,34 @@ function treasure() {
 }
 
 function letter() {
-  say('This was hidden inside, just for you...', 'happy');
+  say('Kita lihat apa isinya....', 'happy');
   view(`<div class="note" id="note"></div><p class="sig" id="sig">${esc(C.signature)}</p>
-    <button class="btn ghost" id="skip">Show the whole note</button>`);
+    <button class="btn" id="skip" style="display:none">Satu kejutan lagi</button>`);
   const el = $p('#note'), sig = $p('#sig'), skip = $p('#skip'), txt = C.note;
   let i = 0;
   const finish = () => {
     clear(); el.textContent = txt; el.classList.add('end'); sig.classList.add('on');
-    skip.textContent = 'One more surprise'; skip.className = 'btn'; skip.onclick = cake;
+    skip.style.display = ''; skip.style.animation = 'rise .5s var(--ease) both'; skip.onclick = cake;
   };
   timers.push(setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) finish(); }, 38));
-  skip.onclick = finish;
 }
 
 function cake() {
-  say(`Make a wish, ${C.shortName}, then tap the candle to blow it out!`, 'open');
+  say('Make a wish sayang, tap/click buat tiup lilinnya yaa', 'open');
   view(`<h1 class="c">Make a wish</h1><button class="cake" id="ck" aria-label="Blow out the candle">${cakeSVG}</button>
     <p class="small c" id="ct" style="margin:12px 0 0">Tap the candle</p>`);
   const ck = $p('#ck'), ct = $p('#ct');
   ck.onclick = () => {
     if (ck.classList.contains('out')) return;
     ck.classList.add('out'); tone(300, 120, .5, 'sine', .05); meow(); confetti(240);
-    say(`Happy birthday, ${C.shortName}! I hope all your wishes come true. Purrr...`, 'happy');
+    say('once again, happy 24 Sayang!', 'happy');
     const end = document.createElement('div');
     end.style.animation = 'rise .6s var(--ease) both';
-    end.innerHTML = `<p class="c" style="font-weight:800;font-size:20px;margin:14px 0 0">Happy birthday, ${esc(C.herName)}!</p><button class="btn ghost" id="again">Play again</button>`;
+    end.innerHTML = `<button class="btn ghost" id="again">Main lagi</button>`;
     ct.replaceWith(end);
     $p('#again').onclick = () => { keys = 0; document.querySelectorAll('.key').forEach(k => k.classList.remove('got')); intro(); };
   };
 }
 
-intro();
+gate();
 }

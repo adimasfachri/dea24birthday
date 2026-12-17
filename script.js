@@ -367,7 +367,7 @@ function padlock() {
   const P = C.padlock;
   say('Gembok terakhir nihh, aku yakin kamu pasti bisa pecahkan!', 'open');
   view(`<p class="small">Pertanyaan 4 dari 4</p><div class="lock" id="lk">${lockSVG(false)}</div>
-    <h2 class="jus lockq" lang="id">${esc(P.q)}</h2>
+    <h2 class="lockq" lang="id">${esc(P.q)}</h2>
     <form id="f"><input type="text" id="ans" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Type your answer" aria-label="Answer">
     <button class="btn" type="submit">Buka kuncinya!</button></form>
     <div class="hint on" id="hint">${esc(P.hint)}</div>`);

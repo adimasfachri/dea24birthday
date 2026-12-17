@@ -386,7 +386,7 @@ function padlock() {
     } else {
       inp.classList.remove('no'); void inp.offsetWidth; inp.classList.add('no');
       anim(lk, [{transform: 'rotate(0)'}, {transform: 'rotate(-8deg)'}, {transform: 'rotate(8deg)'}, {transform: 'rotate(0)'}], {duration: 400, easing: 'ease-in-out'});
-      sadMeow(); say('Mew... the lock didn\'t open. Here\'s a hint.', 'sad');
+      sadMeow(); say('Meww... gemboknya belum kebuka, coba lagi yaa. Lihat hint-nya di bawah!', 'sad');
       hint.classList.add('on');
     }
   };

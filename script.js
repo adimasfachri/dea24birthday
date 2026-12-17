@@ -20,16 +20,16 @@ const CONFIG = {
   // Level 1, 2 and 3 questions (multiple choice). "answer" is the
   // position of the right option, counting from 0.
   questions: [
-    { q: "Banana teapot under the moon?", options: ["Purple umbrella", "Velvet pancake", "Sleepy cactus"], answer: 1, hint: "Hint: something soft you eat for breakfast..." },
-    { q: "Which jellybean danced on Tuesday?", options: ["Cloud noodle", "Tiny trumpet", "Lemon kite"], answer: 2, hint: "Hint: it's sour and it flies." },
+    { q: "Apa julukan lain dari kenny?", options: ["Gunduy Dugong", "Pochi", "Troton"], answer: 1, hint: "Hint: Gemoy pokoknya :p" },
+    { q: "Siapa Orang paling keren sedunia?", options: ["Adimas", "Fachri", "Ranunegoro"], answer: 2, hint: "Engga ada jawaban yang salah" },
     { q: "Where did the walrus hide the spoon?", options: ["Inside a mitten", "Behind the toaster", "Under the rainbow"], answer: 0, hint: "Hint: keeps your hand warm." }
   ],
 
   // Level 4: the padlock. She types the answer.
   padlock: {
-    q: "Type the magic word: what does the bubble pickle say?",
-    answers: ["bubblegum"],        // any of these opens the lock
-    hint: "Hint: it's pink, chewy, and starts with B."
+    q: "Masukan tanggal lahir kamu sayang?",
+    answers: ["17122022"],        // any of these opens the lock
+    hint: "Hint: urutannya tanggal bulan tahun pakai angka semua tanpa dipisah."
   },
 
   // The secret sweet note (line breaks are kept).
